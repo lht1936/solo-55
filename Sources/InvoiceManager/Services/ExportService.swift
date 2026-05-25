@@ -49,6 +49,7 @@ final class ExportService {
         }
     }
 
+    @MainActor
     func exportSummaryExcel(project: String? = nil) -> URL? {
         let store = InvoiceStore.shared
         let allInvoices = store.allInvoices()
