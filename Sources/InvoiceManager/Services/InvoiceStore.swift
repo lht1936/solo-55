@@ -1,10 +1,11 @@
 import Foundation
+import Combine
 
 @MainActor
-final class InvoiceStore {
+final class InvoiceStore: ObservableObject {
     static let shared = InvoiceStore()
 
-    private(set) var invoices: [Invoice] = []
+    @Published private(set) var invoices: [Invoice] = []
     private let persistencePath: URL
 
     init() {
