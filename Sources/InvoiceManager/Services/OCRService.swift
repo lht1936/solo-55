@@ -68,7 +68,7 @@ final class OCRService {
         let textObservations = observations.compactMap { $0.topCandidates(1).first?.string }
         let fullText = textObservations.joined(separator: "\n")
         let totalConfidence = observations.compactMap { Double($0.topCandidates(1).first?.confidence ?? 0) }.reduce(0, +)
-        let avgConfidence = observations.isEmpty ? 0 : totalConfidence / Double(observations.count)
+        let avgConfidence = observations.isEmpty ? 0.0 : totalConfidence / Double(observations.count)
 
         let parsed = parseInvoiceText(fullText)
         return OCRResult(
